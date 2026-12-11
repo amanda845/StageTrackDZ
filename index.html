@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion et inscription — DZ-StageTrack</title>
+  <meta name="description" content="Portail algérien des stages et PFE : offres ciblées par établissement, score de matching et suivi des candidatures.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Panneau gauche : présentation du portail -->
+    <aside class="lg:w-5/12 bg-light-surface-container-low border-b lg:border-b-0 lg:border-r border-light-outline-variant p-8 lg:p-12 flex flex-col justify-between gap-8">
+      <div class="flex flex-col gap-8">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">school</span>
+          </div>
+          <div>
+            <span class="font-headline text-title-lg text-light-on-surface block">DZ-StageTrack</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Portail algérien Stages &amp; PFE</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-4 max-w-prose">
+          <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">
+            Reliez votre formation aux entreprises algériennes.
+          </h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+            Consultez des offres ciblées par établissement, mesurez votre score de compatibilité sur vos compétences techniques et suivez chaque étape de votre candidature.
+          </p>
+        </div>
+
+        <ul class="grid grid-cols-1 gap-4">
+          <li class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex items-start gap-3">
+            <span class="material-symbols-outlined text-light-primary text-[28px] shrink-0" aria-hidden="true">analytics</span>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-title text-title-md text-light-on-surface">Score de matching transparent</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Calculé à partir des compétences de votre profil, avec le détail des compétences couvertes et manquantes.</span>
+            </div>
+          </li>
+          <li class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex items-start gap-3">
+            <span class="material-symbols-outlined text-light-primary text-[28px] shrink-0" aria-hidden="true">verified_user</span>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-title text-title-md text-light-on-surface">Cycle de candidature strict</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Suivi de la réception jusqu&#39;à l&#39;entretien et la décision finale, étape par étape.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Message d'attente au démarrage (serveur gratuit Render) -->
+      <div class="bg-warning-container text-on-warning-container rounded-md p-4 flex items-start gap-3">
+        <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">schedule</span>
+        <div class="flex flex-col gap-0.5">
+          <span class="font-label text-label-md">Réveil du serveur API (~30 s)</span>
+          <span class="font-body text-body-sm">Lors d&#39;une première requête après 15 min d&#39;inactivité, le serveur gratuit peut mettre quelques secondes à répondre.</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Panneau droit : formulaires Connexion / Inscription -->
+    <main class="flex-1 flex items-center justify-center p-6 lg:p-12">
+      <div class="w-full max-w-md flex flex-col gap-6">
+
+        <div class="bg-light-surface-container-low p-1 rounded grid grid-cols-2 gap-1 border border-light-outline-variant" role="tablist" aria-label="Mode d'authentification">
+          <button id="tab-login" type="button" role="tab" class="tab-btn is-active" aria-selected="true" aria-controls="panel-login" data-tab="login">
+            Connexion
+          </button>
+          <button id="tab-register" type="button" role="tab" class="tab-btn" aria-selected="false" aria-controls="panel-register" data-tab="register" tabindex="-1">
+            Inscription
+          </button>
+        </div>
+
+        <!-- Connexion -->
+        <section id="panel-login" role="tabpanel" aria-labelledby="tab-login" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 lg:p-8 flex flex-col gap-6">
+          <header class="flex flex-col gap-1">
+            <h2 class="font-headline text-headline-lg text-light-on-surface">Accéder à votre espace</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">Connectez-vous avec votre compte étudiant ou entreprise.</p>
+          </header>
+
+          <div id="login-error" role="alert" hidden class="alert alert-error"></div>
+
+          <form id="form-login" class="flex flex-col gap-4">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-light-on-surface">Adresse e-mail</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-[20px] pointer-events-none" aria-hidden="true">mail</span>
+                <input name="email" type="email" required autocomplete="email" inputmode="email" placeholder="y.mansouri@esi.dz" id="login-email" class="field field-icon">
+              </div>
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-light-on-surface">Mot de passe</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-[20px] pointer-events-none" aria-hidden="true">lock</span>
+                <input name="password" id="login-password" type="password" required autocomplete="current-password" placeholder="••••••••" class="field field-icon pr-12">
+                <button type="button" class="absolute right-2 p-1.5 rounded text-light-on-surface-variant hover:text-light-on-surface" data-toggle-password="login-password" aria-pressed="false" aria-label="Afficher le mot de passe">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+            </label>
+
+            <button id="login-submit" type="submit" class="btn-primary w-full">Se connecter</button>
+          </form>
+
+          <!-- Comptes de démonstration (mode démo uniquement) -->
+          <div id="demo-block" class="pt-4 border-t border-light-outline-variant flex flex-col gap-2.5">
+            <span class="font-label text-label-md text-light-on-surface-variant">Comptes de démonstration rapides</span>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" data-demo="student" class="px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-low hover:border-light-primary text-left">
+                <span class="font-label text-label-md text-light-on-surface block">Étudiant</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant block">y.mansouri@esi.dz</span>
+              </button>
+              <button type="button" data-demo="company" class="px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-low hover:border-light-primary text-left">
+                <span class="font-label text-label-md text-light-on-surface block">Entreprise</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant block">rh@yassir.dz</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Inscription -->
+        <section id="panel-register" role="tabpanel" aria-labelledby="tab-register" hidden class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 lg:p-8 flex flex-col gap-6">
+          <header class="flex flex-col gap-1">
+            <h2 class="font-headline text-headline-lg text-light-on-surface">Créer un compte</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">Choisissez votre rôle pour accéder aux fonctionnalités dédiées.</p>
+          </header>
+
+          <div id="register-error" role="alert" hidden class="alert alert-error"></div>
+
+          <form id="form-register" class="flex flex-col gap-4">
+            <fieldset class="flex flex-col gap-2">
+              <legend class="font-label text-label-md text-light-on-surface mb-1">Je suis</legend>
+              <div class="grid grid-cols-2 gap-3">
+                <label class="cursor-pointer">
+                  <input type="radio" name="role" value="STUDENT" checked class="sr-only peer">
+                  <div class="p-3 rounded border border-light-outline-variant bg-light-surface-container-lowest peer-checked:border-light-primary peer-checked:bg-light-surface-container-low peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-light-primary flex items-center gap-2">
+                    <span class="material-symbols-outlined text-light-primary text-[20px]" aria-hidden="true">person</span>
+                    <span class="font-label text-label-lg text-light-on-surface">Étudiant</span>
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="role" value="COMPANY" class="sr-only peer">
+                  <div class="p-3 rounded border border-light-outline-variant bg-light-surface-container-lowest peer-checked:border-light-primary peer-checked:bg-light-surface-container-low peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-light-primary flex items-center gap-2">
+                    <span class="material-symbols-outlined text-light-primary text-[20px]" aria-hidden="true">business</span>
+                    <span class="font-label text-label-lg text-light-on-surface">Entreprise</span>
+                  </div>
+                </label>
+              </div>
+            </fieldset>
+
+            <label class="flex flex-col gap-1.5">
+              <span id="register-name-label" class="font-label text-label-md text-light-on-surface">Nom complet</span>
+              <input name="name" id="register-name" type="text" required placeholder="Ex. Yacine Mansouri" class="field">
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-light-on-surface">Adresse e-mail</span>
+              <input name="email" type="email" required autocomplete="email" placeholder="prenom.nom@ecole.dz" class="field">
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-light-on-surface">Mot de passe</span>
+              <div class="relative flex items-center">
+                <input name="password" id="register-password" type="password" required minlength="8" autocomplete="new-password" placeholder="Minimum 8 caractères" class="field pr-12">
+                <button type="button" class="absolute right-2 p-1.5 rounded text-light-on-surface-variant hover:text-light-on-surface" data-toggle-password="register-password" aria-pressed="false" aria-label="Afficher le mot de passe">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+              <span class="font-body text-body-sm text-light-on-surface-variant">8 caractères minimum.</span>
+            </label>
+
+            <button id="register-submit" type="submit" class="btn-primary w-full">Créer mon compte</button>
+          </form>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/auth.js"></script>
+</body>
+</html>

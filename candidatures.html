@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Candidatures — DZ-StageTrack</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen">
+  <div id="app-header"></div>
+
+  <main class="max-w-6xl mx-auto px-4 lg:px-6 py-8 flex flex-col gap-6">
+    <section class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+      <div>
+        <h1 class="font-headline text-headline-lg lg:text-display-lg text-light-on-surface">Candidatures</h1>
+        <p id="page-sub" class="font-body text-body-md text-light-on-surface-variant mt-1"></p>
+      </div>
+      <label class="flex flex-col gap-1.5 sm:w-56">
+        <span class="font-label text-label-md text-light-on-surface">Afficher</span>
+        <select id="filter-statut" class="field">
+          <option value="TOUS">Toutes</option>
+          <option value="EN_COURS">En cours</option>
+          <option value="ACCEPTEE">Acceptées</option>
+          <option value="REFUSEE">Refusées</option>
+        </select>
+      </label>
+    </section>
+
+    <div id="cycle-note" class="alert alert-info" hidden>
+      <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">info</span>
+      <span>Cycle strict : faites progresser chaque candidature une étape à la fois. La décision finale (acceptation ou refus) se prend à la dernière étape.</span>
+    </div>
+
+    <p id="count" class="font-body text-body-sm text-light-on-surface-variant" aria-live="polite"></p>
+    <div id="list" class="flex flex-col gap-4"></div>
+  </main>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/candidatures.js"></script>
+</body>
+</html>

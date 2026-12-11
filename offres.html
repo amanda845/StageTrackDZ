@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offres — DZ-StageTrack</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen">
+  <div id="app-header"></div>
+
+  <main class="max-w-6xl mx-auto px-4 lg:px-6 py-8 flex flex-col gap-6">
+    <section class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+      <div>
+        <h1 id="page-title" class="font-headline text-headline-lg lg:text-display-lg text-light-on-surface">Offres</h1>
+        <p id="page-sub" class="font-body text-body-md text-light-on-surface-variant mt-1"></p>
+      </div>
+      <button id="btn-new-offre" type="button" class="btn-primary" hidden>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+        Nouvelle offre
+      </button>
+    </section>
+
+    <!-- Filtres -->
+    <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 grid grid-cols-1 md:grid-cols-4 gap-3" aria-label="Filtrer les offres">
+      <label class="flex flex-col gap-1.5 md:col-span-2">
+        <span class="font-label text-label-md text-light-on-surface">Recherche</span>
+        <input id="filter-q" type="search" class="field" placeholder="Titre, entreprise, compétence…">
+      </label>
+      <label class="flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-light-on-surface">Établissement</span>
+        <select id="filter-etab" class="field">
+          <option value="">Tous les établissements</option>
+        </select>
+      </label>
+      <label class="flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-light-on-surface">Type</span>
+        <select id="filter-type" class="field">
+          <option value="">Stages et PFE</option>
+          <option value="Stage">Stage</option>
+          <option value="PFE">PFE</option>
+        </select>
+      </label>
+      <label id="filter-score-wrap" class="flex flex-col gap-1.5 md:col-span-4 md:max-w-xs">
+        <span class="font-label text-label-md text-light-on-surface">Score de matching minimum</span>
+        <select id="filter-score" class="field">
+          <option value="0">Tous les scores</option>
+          <option value="50">≥ 50 %</option>
+          <option value="70">≥ 70 %</option>
+          <option value="90">≥ 90 %</option>
+        </select>
+      </label>
+    </section>
+
+    <p id="count" class="font-body text-body-sm text-light-on-surface-variant" aria-live="polite"></p>
+    <div id="offres-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+  </main>
+
+  <!-- Modale : création d'offre (entreprise) -->
+  <div id="modal-offre" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="flex items-center justify-between mb-4">
+        <h2 id="modal-title" class="font-headline text-headline-md text-light-on-surface">Nouvelle offre</h2>
+        <button type="button" class="btn-ghost" data-close-modal aria-label="Fermer">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="form-offre" class="flex flex-col gap-4">
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-light-on-surface">Intitulé du poste</span>
+          <input name="titre" required class="field" placeholder="Ex. Stage développeur back-end">
+        </label>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-light-on-surface">Type</span>
+            <select name="type" class="field">
+              <option value="Stage">Stage</option>
+              <option value="PFE">PFE</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-light-on-surface">Lieu</span>
+            <input name="lieu" required class="field" placeholder="Ex. Alger">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-light-on-surface">Durée</span>
+            <input name="duree" class="field" placeholder="Ex. 6 mois">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-light-on-surface">Date limite</span>
+            <input name="limite" type="date" class="field">
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-light-on-surface">Établissements ciblés</span>
+          <input name="etablissements" required class="field" placeholder="Ex. ESI Alger, USTHB">
+          <span class="font-body text-body-sm text-light-on-surface-variant">Séparés par des virgules.</span>
+        </label>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-light-on-surface">Compétences techniques requises</span>
+          <input name="competences" required class="field" placeholder="Ex. React, SQL, Docker">
+          <span class="font-body text-body-sm text-light-on-surface-variant">Séparées par des virgules. Elles servent au calcul du score de matching.</span>
+        </label>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-light-on-surface">Description</span>
+          <textarea name="description" rows="4" class="field" placeholder="Missions, environnement, encadrement…"></textarea>
+        </label>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" class="btn-secondary" data-close-modal>Annuler</button>
+          <button id="btn-save-offre" type="submit" class="btn-primary">Publier l'offre</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/offres.js"></script>
+</body>
+</html>
